@@ -54,11 +54,15 @@ General configuration is used to configure values for the global bugOne network:
 ### Adding a device
 
 In order to add a device, the following information must be provided:
-*`nodeid`: the node id in which the device can be found
-*`devid`: the device id in the node (please note that this is the bugOne device id!)
-*`type`: the type of this device. This is necessary if automatic detection is not activated, or not implemented in the daemon. 
+* `nodeid`: the node id in which the device can be found
+* `devid`: the device id in the node (please note that this is the bugOne device id!)
+* `type`: the type of this device. This is necessary if automatic detection is not activated, or not implemented in the daemon. 
 
 ## Daemon
+
+The daemon provides 2 main functionalities: 
+* it translates information to and from xPL. This means that data, devices, nodes, ... are taken from the xPL message
+* it manages transfer queues  (read and write) to and from each node. More than that, it also manages status of a node (active, inactive, down). When a message is received from a node, it is marked as active. The sleeptime value is querried, and stored. Since in a managed network, each node must signal it's up when waking up, if no messages are received for more than sleeptime, the node is considered down. 
 
 ## Automatic detection
 
