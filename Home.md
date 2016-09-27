@@ -9,10 +9,44 @@ This project aims at being a Domogik plugin for the bugOne, a DIY wireless senso
 * provide specific devices
 * simplified addition of new devices
 
+## Provided products
+
 ## xPL messages
+### Available devices
+Devices for Domogik are the same as devices for bugOne. It is still unclear whether this is the good solution, the other one being to use a node for Domogik devices. The advantage of mapping devices to devices is that the solution is modular. You can have any combination of devices on a bugOne node, they will be seen independently, and can even be querried separately. However, you lose the "network" view of the bugOne network. 
+
+The other solution could be useful if we were sure of what type of nodes we would deploy. But it would require adding xPL devices for each type of nodes, which is impractical.
+
+In order to provide the bugOne network view, we introduce a "bugnode" xPL devices. This contains information on RSSI, battery level, human readable name, available devices (future work) and presence, ...
+
+For now, the following devices are provided : 
+* bugone.temperature: used for all temperature related devices (SHT21 and DS18B20)
+* bugone.humidity: used for all humidity related devices (SHT21, DHTX1)
+* bugone.bugnode: used to manage bugOne network
+
+The following sensors are provided : 
+* temperature: simple mapping to bugone.temperature, provide the ambient temp
+* humidity: same as temperature
+* battery: used to provide battery level of a node
+* name: used to provide node name
+* presence: used to give information on node availability ("ping")
+* rssi: used to monitor signal strength from the node
+
+Switches and commands will be provided in a future version. In particular, a bugone.switch device for relay control, and the following commands: 
+* switch: simple mapping to bugone.switch
+* hbeat: setup a hbeat for a node
+* interval: setup data acquisition interval for a device
+* txpower: setup tx power (to save battery life, when rssi is sufficient)
+
+### XPL schemes
+
+
+
 
 ## Daemon
 
 ## Device structure
 
 ## Automatic detection
+
+## Adding new devices
