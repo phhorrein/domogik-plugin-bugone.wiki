@@ -20,32 +20,45 @@ The other solution could be useful if we were sure of what type of nodes we woul
 In order to provide the bugOne network view, we introduce a "bugnode" xPL devices. This contains information on RSSI, battery level, human readable name, available devices (future work) and presence, ...
 
 For now, the following devices are provided : 
-* bugone.temperature: used for all temperature related devices (SHT21 and DS18B20)
-* bugone.humidity: used for all humidity related devices (SHT21, DHTX1)
-* bugone.bugnode: used to manage bugOne network
+* `bugone.temperature`: used for all temperature related devices (SHT21 and DS18B20)
+* `bugone.humidity`: used for all humidity related devices (SHT21, DHTX1)
+* `bugone.bugnode`: used to manage bugOne network
 
 The following sensors are provided : 
-* temperature: simple mapping to bugone.temperature, provide the ambient temp
-* humidity: same as temperature
-* battery: used to provide battery level of a node
-* name: used to provide node name
-* presence: used to give information on node availability ("ping")
-* rssi: used to monitor signal strength from the node
+* `temperature`: simple mapping to bugone.temperature, provide the ambient temp
+* `humidity`: same as temperature
+* `battery`: used to provide battery level of a node
+* `name`: used to provide node name
+* `presence`: used to give information on node availability ("ping")
+* `rssi`: used to monitor signal strength from the node
+* `sleeptime`: used to inform the manager on the wakeup period of the board. 
 
 Switches and commands will be provided in a future version. In particular, a bugone.switch device for relay control, and the following commands: 
-* switch: simple mapping to bugone.switch
-* hbeat: setup a hbeat for a node
-* interval: setup data acquisition interval for a device
-* txpower: setup tx power (to save battery life, when rssi is sufficient)
+* `switch`: simple mapping to bugone.switch
+* `hbeat`: setup a hbeat for a node
+* `interval`: setup data acquisition interval for a device
+* `txpower`: setup tx power (to save battery life, when rssi is sufficient)
+* `setsleep`: setup wakeup period of the board
 
 ### XPL schemes
 
+All sensors use sensor.basic schemes with their name (or a shortcut) as type. Values are passed as "current" data. 
 
+## Plugin configuration
 
+### General configuration
+
+General configuration is used to configure values for the global bugOne network:
+* `ping interval`: interval between each ping of nodes. Due to the sleeping nature of bugOne boards, this value cannot be guaranteed. Some boards can sleep for a very long time (up to hours!). The daemon will ensure that ping requests do not gather in the message queue for a node. 
+
+### Adding a device
+
+In order to add a device, the following information must be provided:
+*`nodeid`: the node id in which the device can be found
+*`devid`: the device id in the node (please note that this is the bugOne device id!)
+*`type`: the type of this device. This is necessary if automatic detection is not activated, or not implemented in the daemon. 
 
 ## Daemon
-
-## Device structure
 
 ## Automatic detection
 
