@@ -1,0 +1,1 @@
+The xPL messages used to communicate with this plugin are described in this page. 
