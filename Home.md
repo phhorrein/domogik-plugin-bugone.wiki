@@ -40,9 +40,7 @@ Switches and commands will be provided in a future version. In particular, a bug
 * `txpower`: setup tx power (to save battery life, when rssi is sufficient)
 * `setsleep`: setup wakeup period of the board
 
-### XPL schemes
 
-All sensors use sensor.basic schemes with their name (or a shortcut) as type. Values are passed as "current" data. 
 
 ## Plugin configuration
 
